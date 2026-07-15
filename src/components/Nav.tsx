@@ -6,7 +6,7 @@ import {
   useScroll,
   useSpring,
 } from 'framer-motion'
-import { nav, site } from '../data/content'
+import { assets, nav, site } from '../data/content'
 
 export function Nav() {
   const { scrollYProgress } = useScroll()
@@ -42,15 +42,17 @@ export function Nav() {
           <a
             href="#inicio"
             aria-label="Início"
-            className={`font-serif text-xl font-medium tracking-[0.12em] text-cocoa transition-all duration-500 ${
+            className={`transition-all duration-500 ${
               scrolled
                 ? 'pointer-events-auto opacity-100'
                 : 'pointer-events-none -translate-y-1 opacity-0'
             }`}
           >
-            {site.initials.left}
-            <span className="text-copper"> · </span>
-            {site.initials.right}
+            <img
+              src={assets.logo}
+              alt="Início"
+              className="logo-blend h-11 w-auto"
+            />
           </a>
 
           {/* links desktop */}

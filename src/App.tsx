@@ -1,4 +1,4 @@
-import { madrinhaSwatches, padrinhoSwatches } from './data/content'
+import { assets, madrinhaSwatches, padrinhoSwatches } from './data/content'
 import { Nav } from './components/Nav'
 import { Hero } from './components/Hero'
 import { Welcome } from './components/sections/Welcome'
@@ -37,6 +37,8 @@ export default function App() {
           ]}
           swatches={madrinhaSwatches}
           swatchCaption="Qualquer tom dentro desta cartela será perfeito."
+          image={assets.trajeMadrinhas}
+          imageAlt="Referência: madrinhas com vestidos longos em tons de marrom"
         />
 
         <DressCode
@@ -59,6 +61,8 @@ export default function App() {
             </>,
           ]}
           swatches={padrinhoSwatches}
+          image={assets.trajePadrinhos}
+          imageAlt="Referência: padrinhos com terno bege, camisa branca e sapato marrom"
         />
 
         <Schedule />

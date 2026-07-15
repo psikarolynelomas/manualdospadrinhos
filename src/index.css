@@ -141,6 +141,18 @@ body::after {
   max-width: 46ch;
 }
 
+/* Logo (JPEG com fundo de papel): multiply funde o fundo claro e a máscara
+   radial esmaece as bordas, dissolvendo o "quadrado" no fundo da página. */
+.logo-blend {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(
+    circle closest-side,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(circle closest-side, #000 78%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

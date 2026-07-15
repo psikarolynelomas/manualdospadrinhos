@@ -1,5 +1,14 @@
 // Conteúdo central do manual. Edite aqui para ajustar textos e nomes.
 
+// Imagens em public/imagens/. BASE_URL cobre dev ('/') e produção
+// ('/manualdospadrinhos/') automaticamente.
+const base = import.meta.env.BASE_URL
+export const assets = {
+  logo: `${base}imagens/logo-casamento.jpg`,
+  trajeMadrinhas: `${base}imagens/traje-madrinhas.jpg`,
+  trajePadrinhos: `${base}imagens/traje-padrinhos.jpg`,
+}
+
 export const site = {
   couple: 'Karolyne & Vinícius',
   family: 'Família Lomas Araújo',
