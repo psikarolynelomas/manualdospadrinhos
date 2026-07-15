@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* =====================================================================
+   Manual dos Padrinhos — design system
+   ===================================================================== */
+@theme {
+  /* Paleta terrosa */
+  --color-ivory: #f4ece0;
+  --color-ivory-soft: #efe5d6;
+  --color-cream: #e8dbc6;
+  --color-linen: #e3d3ba;
+  --color-sand: #cbb190;
+  --color-champagne: #d8bf9c;
+  --color-copper: #b0805a;
+  --color-terracotta: #a4673f;
+  --color-clay: #8a5a3a;
+  --color-ink: #4a3728;
+  --color-espresso: #33251a;
+  --color-cocoa: #5c3a28;
+  --color-muted: #8a7359;
+
+  /* Tipografia */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+  --font-sans: 'Jost', 'Helvetica Neue', sans-serif;
+  --font-script: 'Pinyon Script', cursive;
+
+  /* Sombra suave e quente */
+  --shadow-soft: 0 20px 60px -25px rgba(74, 55, 40, 0.35);
+  --shadow-swatch: 0 10px 26px -8px rgba(74, 55, 40, 0.4);
+}
+
+/* ------------------------------- Base ------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sand);
+  color: var(--color-espresso);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Fundo quente global + textura sutil de papel */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    130% 90% at 50% -10%,
+    #faf4ea 0%,
+    var(--color-ivory) 45%,
+    var(--color-ivory-soft) 100%
+  );
+}
+/* Textura de papel sutil — feTurbulence renderiza muito bem em navegadores
+   reais e fica mais orgânico que um padrão repetido. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Micro-rótulo em versalete espaçado */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+/* Acento caligráfico */
+.script {
+  font-family: var(--font-script);
+  line-height: 1;
+}
+
+/* Traço animado da chamada de rolagem (CSS puro, sem rAF em JS) */
+.cue-line::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 50%;
+  background: var(--color-cocoa);
+  animation: cue-fall 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+@keyframes cue-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(300%);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cue-line::after {
+    animation: none;
+  }
+}
+
+/* Utilitário: quebra elegante de parágrafo (largura de leitura) */
+.measure {
+  max-width: 46ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

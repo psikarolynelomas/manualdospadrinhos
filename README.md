@@ -2,42 +2,59 @@
 
 Um manual digital, elegante e acolhedor para os padrinhos e madrinhas do
 casamento de **18 de dezembro de 2026** — pensado para ser lido com
-conforto no celular.
+conforto tanto no computador quanto no celular.
 
-Site estático, sem dependências e sem etapa de build: é só abrir o
-`index.html`.
+## Stack
+
+- **Vite** + **React** + **TypeScript**
+- **Tailwind CSS v4** (design system em `src/index.css`)
+- **Framer Motion** (animações suaves de entrada e ao rolar)
+
+## Desenvolvimento
+
+```bash
+npm install
+npm run dev      # servidor local com hot reload
+```
+
+## Build de produção
+
+```bash
+npm run build    # gera a pasta dist/
+npm run preview  # pré-visualiza o build
+```
 
 ## Estrutura
 
 ```
-index.html            página única com todas as seções
-assets/css/styles.css  design e responsividade
-assets/js/main.js      interações (menu, revelações ao rolar)
-favicon.svg            monograma KV
+src/
+  data/content.ts        textos, nomes e dados do manual (edite aqui)
+  components/
+    Botanical.tsx        ilustrações botânicas em SVG (raminhos, louros, arco)
+    Monogram.tsx         monograma KV
+    Nav.tsx              navegação + índice mobile + barra de progresso
+    Hero.tsx             capa
+    Primitives.tsx       Section / Eyebrow / Title reutilizáveis
+    Reveal.tsx           animações de entrada (Framer Motion)
+    sections/            Welcome, DressCode, Schedule, Faq, Thanks, Footer
+  index.css              design system (cores, tipografia, base)
 ```
 
-## Ver localmente
+**Para ajustar textos ou nomes**, edite `src/data/content.ts` — é onde
+vivem o casal, a data, o local e o conteúdo de cada seção.
 
-Abra o `index.html` no navegador — ou, para um servidor local:
+## Publicação (GitHub Pages)
 
-```bash
-python -m http.server 8000
-# depois acesse http://localhost:8000
-```
+O repositório inclui `.github/workflows/deploy.yml`, que a cada `push` na
+branch `main` faz o build e publica automaticamente.
 
-## Publicar (GitHub Pages)
+Ative uma única vez em **Settings → Pages → Build and deployment →
+Source: GitHub Actions**. O site ficará em
+`https://psikarolynelomas.github.io/manualdospadrinhos/`.
 
-O repositório já inclui um fluxo em `.github/workflows/deploy.yml` que
-publica automaticamente a cada `push` na branch `main`.
-
-Para ativar, uma única vez:
-**Settings → Pages → Build and deployment → Source: GitHub Actions.**
-
-## Conteúdo
-
-O texto do manual vive direto no `index.html`, em seções bem marcadas
-(`#boas-vindas`, `#madrinhas`, `#padrinhos`, `#horario`, `#duvidas`,
-`#agradecimento`). Para ajustar qualquer trecho, basta editar o HTML.
+> O caminho base (`/manualdospadrinhos/`) está configurado em
+> `vite.config.ts`. Se o repositório for renomeado ou usar domínio
+> próprio, ajuste o `base` lá.
 
 ---
 
