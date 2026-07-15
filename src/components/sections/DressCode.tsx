@@ -61,26 +61,8 @@ export function DressCode({
   return (
     <Section id={id} tone={tone} className="overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
-        {/* painel visual em arco */}
-        <Reveal className={reverse ? 'lg:order-2' : ''} y={30}>
-          <div className="relative mx-auto max-w-sm">
-            <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-copper/30 bg-gradient-to-b from-linen/50 to-ivory-soft/40 px-8 pb-12 pt-14 shadow-[var(--shadow-soft)]">
-              <Laurel className="mx-auto mb-8 w-14 text-copper/70" />
-              <p className="mb-8 text-center font-sans text-[0.62rem] uppercase tracking-[0.34em] text-terracotta">
-                {panelLabel}
-              </p>
-              <SwatchRow swatches={swatches} />
-              {swatchCaption && (
-                <p className="mt-8 text-center font-body text-sm italic text-muted">
-                  {swatchCaption}
-                </p>
-              )}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* texto */}
-        <div className={reverse ? 'lg:order-1' : ''}>
+        {/* texto (vem primeiro: título e instruções antes das cores) */}
+        <div className={reverse ? 'lg:order-2' : ''}>
           <Reveal>
             <Eyebrow>{eyebrow}</Eyebrow>
           </Reveal>
@@ -103,6 +85,24 @@ export function DressCode({
             ))}
           </Stagger>
         </div>
+
+        {/* painel visual em arco (cores, depois do texto) */}
+        <Reveal className={reverse ? 'lg:order-1' : ''} y={30}>
+          <div className="relative mx-auto max-w-sm">
+            <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] border border-copper/30 bg-gradient-to-b from-linen/50 to-ivory-soft/40 px-8 pb-12 pt-14 shadow-[var(--shadow-soft)]">
+              <Laurel className="mx-auto mb-8 w-14 text-copper/70" />
+              <p className="mb-8 text-center font-sans text-[0.62rem] uppercase tracking-[0.34em] text-terracotta">
+                {panelLabel}
+              </p>
+              <SwatchRow swatches={swatches} />
+              {swatchCaption && (
+                <p className="mt-8 text-center font-body text-sm italic text-muted">
+                  {swatchCaption}
+                </p>
+              )}
+            </div>
+          </div>
+        </Reveal>
       </div>
     </Section>
   )

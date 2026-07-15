@@ -25,8 +25,9 @@ export default function App() {
           intro={
             <>
               A cor escolhida para o seu vestido é o{' '}
-              <strong className="font-medium text-cocoa">marrom</strong>.
-              Pedimos, com muito carinho, que ele seja:
+              <strong className="font-medium text-cocoa">marrom</strong> — em
+              qualquer um dos tons da cartela abaixo. Pedimos, com muito
+              carinho, que ele seja:
             </>
           }
           items={[
